@@ -305,7 +305,7 @@ async def register(user_data: UserRegister):
     await db.users.insert_one(user)
     
     token = create_access_token({"sub": user_id})
-    user_response = {k: v for k, v in user.items() if k != "password"}
+    user_response = {k: v for k, v in user.items() if k not in ["password", "_id"]}
     
     return {
         "access_token": token,
